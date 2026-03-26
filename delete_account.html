@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Account - MedCore AI</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.3);
+            --accent-gradient: linear-gradient(135deg, #0066CC 0%, #8B5CF6 100%);
+            --danger-gradient: linear-gradient(135deg, #EF4444 0%, #B91C1C 100%);
+        }
+
+        body {
+            background-color: #F8FAFC;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(239, 68, 68, 0.03) 0, transparent 50%), 
+                radial-gradient(at 100% 100%, rgba(0, 102, 204, 0.03) 0, transparent 50%);
+            min-height: 100vh;
+        }
+
+        .delete-container {
+            max-width: 700px;
+            margin: 120px auto 60px;
+            padding: var(--spacing-xxl);
+            background: white;
+            border-radius: var(--radius-xxl);
+            box-shadow: var(--shadow-lg);
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: var(--spacing-lg) var(--spacing-xxl);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(12px);
+            background: rgba(248, 250, 252, 0.8);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            font-weight: 700;
+            font-size: 24px;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .header-content {
+            text-align: center;
+            margin-bottom: var(--spacing-xxl);
+        }
+
+        .header-content h1 {
+            font-size: 36px;
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .warning-badge {
+            background: var(--danger-light);
+            color: var(--danger);
+            padding: 8px 16px;
+            border-radius: var(--radius-full);
+            font-size: 14px;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: var(--spacing-lg);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .info-box {
+            background: var(--surface-bg);
+            border: 1px solid var(--border-color);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .info-box h3 {
+            font-size: 18px;
+            margin-bottom: var(--spacing-sm);
+            color: var(--text-primary);
+        }
+
+        .info-box p {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .delete-form {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-lg);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 14px;
+        }
+
+        .form-input, .form-textarea {
+            padding: 14px 16px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            background: var(--surface-bg);
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--danger);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1);
+        }
+
+        .btn-delete {
+            background: var(--danger-gradient);
+            color: white;
+            padding: 16px;
+            border: none;
+            border-radius: var(--radius-lg);
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(239, 68, 68, 0.2);
+            margin-top: var(--spacing-md);
+        }
+
+        .btn-delete:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(239, 68, 68, 0.3);
+            filter: brightness(1.1);
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: var(--spacing-xl);
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .delete-container {
+                margin: 100px 20px 40px;
+                padding: var(--spacing-lg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="nav-brand">
+            <div class="logo-box">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                </svg>
+            </div>
+            MedCore AI
+        </a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Back to dashboard</a>
+        </div>
+    </nav>
+
+    <main class="delete-container">
+        <div class="header-content">
+            <div class="warning-badge">Account Deletion Request</div>
+            <h1>We're sorry to see you go.</h1>
+            <p class="text-secondary">Please review the details below to proceed with your request.</p>
+        </div>
+
+        <div class="info-box">
+            <h3>Permanent Action</h3>
+            <p>Deleting your Medcore AI account is a permanent action. All your professional settings, clinic configurations, and active clinical sessions will be permanently removed.</p>
+        </div>
+
+        <div class="info-box">
+            <h3>Data Retention & Medical Records</h3>
+            <p>Clinical prediction history and patient records associated with your account may be retained or archived in accordance with medical data privacy laws and institutional data retention policies.</p>
+        </div>
+
+        <form class="delete-form" onsubmit="event.preventDefault(); alert('Account deletion request submitted. Our team will process it within 30 days.');">
+            <div class="form-group">
+                <label class="form-label" for="full-name">Full Name</label>
+                <input type="text" id="full-name" class="form-input" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="email">Registered Email</label>
+                <input type="email" id="email" class="form-input" placeholder="Enter your registered professional email" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="reason">Reason for Deletion (Optional)</label>
+                <textarea id="reason" class="form-textarea" rows="4" placeholder="Tell us why you are leaving..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-delete">Permanently Delete My Account</button>
+        </form>
+
+        <p class="footer-note">Once requested, our support team will verify your identity and finalize the process within 30 days. You will receive an email confirmation.</p>
+    </main>
+
+    <footer style="text-align: center; padding: var(--spacing-xl); color: var(--text-muted); font-size: 14px;">
+        <p>&copy; 2026 MedCore AI. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
